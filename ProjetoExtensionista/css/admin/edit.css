@@ -1,0 +1,883 @@
+body {
+    margin: 0;
+    display: flex;
+    font-family: Arial, sans-serif;
+    display: flex;
+}
+
+.sidebar {
+    background-color: #2b2b2b;
+    width: 20%;
+    position: fixed;
+    height: 100vh;
+    padding: 20px;
+    color: #fff;
+    position: fixed;
+    left: 0;
+    top: 0;
+    transition: 0.3s;
+}
+
+.sidebar.active {
+    left: -20%;
+}
+
+nav {
+    margin-top: 100px;
+}
+
+.logo {
+    width: 200px;
+    display: block;
+    margin: 0 auto 30px;
+    border-radius: 20px;
+}
+
+.sidebar a {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    margin: 40px auto;
+    font-size: 35px;
+    width: 60%;
+    position: relative;
+    padding-bottom: 5px;
+}
+
+.sidebar a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 3px;
+    width: 100%;
+    background-color: #555;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.5s ease-in-out;
+}
+
+
+.sidebar a:hover::after {
+    transform: scaleX(1);
+}
+
+.sidebar .sair {
+    color: rgb(212, 96, 96);
+    margin-top: 150px;
+}
+
+.sidebar .sair::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    height: 3px;
+    width: 100%;
+    background-color: #c75e5e;
+    transform-origin: right;
+    transform: scaleX(0);
+    transition: transform 0.5s ease-in-out;
+}
+
+
+header {
+    width: 100%;
+    background: transparent;
+    display: flex;
+    justify-content: flex-start;
+    padding: 10px;
+    position: fixed;
+    top: 0;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 50px;
+    cursor: pointer;
+    color: #ffffff;
+    margin-left: 18%;
+    transition: 0.3s;
+}
+
+.menu-btn.active {
+    margin-left: 30px;
+    color: #2b2b2b;
+}
+
+main {
+    margin-left: 20%;
+    padding: 80px 10px;
+    background-color: #cfe8ff;
+    width: 80%;
+    min-height: 84vh;
+    display: flex;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.sidebar.active~main {
+    margin-left: 0;
+    width: 100%;
+}
+
+.content {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+}
+
+.title {
+    display: flex;
+    text-align: left;
+    width: 100%;
+}
+
+h1 {
+    font-size: 50px;
+    margin-bottom: 12px;
+}
+
+p {
+    margin-top: 0;
+    font-size: 23px;
+}
+
+.buttons {
+    margin-top: 80px;
+    display: flex;
+    gap: 100px;
+}
+
+.btn {
+    background-color: #4f8ac8;
+    padding: 60px 100px;
+    color: white;
+    text-decoration: none;
+    font-size: 35px;
+    border-radius: 10px;
+    box-shadow: -10px 10px 0px #a1b7c9;
+    transition: transform .2s;
+}
+
+.btn:hover {
+    transform: translate(-10px, 10px);
+    box-shadow: 0px 0px 0px;
+}
+
+.form-container {
+    width: 90%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 30px;
+    color: #333;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+.form-box {
+    background-color: #79A4C7;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    margin-top: 50px;
+    width: 80%;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-box input {
+    width: 100%;
+    padding: 15px 15px;
+    border: none;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #5B7EAC;
+    color: white;
+    font-size: 18px;
+    outline: none;
+}
+
+.form-box input::placeholder {
+    color: #cfe8ff;
+}
+
+
+.button-group {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.button-group button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-voltar {
+    background-color: #e74c3c;
+}
+
+.btn-voltar:hover {
+    background-color: #c0392b;
+}
+
+.btn-cadastrar {
+    background-color: #4CAF50;
+}
+
+.btn-cadastrar:hover {
+    background-color: #2d8530;
+}
+
+.form-box select {
+    width: 100%;
+    padding: 15px 15px;
+    border: none;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background-color: #5B7EAC;
+    color: white;
+    font-size: 18px;
+    outline: none;
+}
+
+#btnAbrirModalCurso {
+    text-align: left;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnAbrirModalCurso:hover {
+    background-color: #2057a0;
+}
+
+#btnHorario {
+    width: 30%;
+    margin-top: 200px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btnHorario:hover {
+    background-color: #2057a0;
+}
+
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: left;
+    gap: 5px;
+    margin-top: 5px;
+    margin-bottom: 30px;
+    padding: 0;
+    border-top: none;
+    min-height: 25px;
+}
+
+.filter-tag {
+    display: inline-flex;
+    align-items: center;
+    background-color: #5a75b1;
+    color: #fff;
+
+    padding: 5px 10px;
+    border-radius: 15px;
+    cursor: pointer;
+    font-size: 14px;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.filter-tag:hover {
+    background-color: #41558b;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.4);
+    align-items: center;
+    justify-content: center;
+}
+
+.modalContent {
+    background-color: #c3cce0;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 400px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+
+.modal-content {
+    background-color: #5a75b1;
+    padding: 30px;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.modal-content h2 {
+    color: white;
+    margin-top: 0;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #c3cce0;
+    padding-bottom: 10px;
+}
+
+#modalSearch {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+    border: none;
+    border-radius: 20px;
+    font-size: 16px;
+    background: #ffffff;
+    color: #333;
+}
+
+.modal-content ul {
+    list-style: none;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 16px;
+}
+
+#modalList li {
+    background-color: #e0e0e0;
+    color: #333;
+    padding: 10px 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+#modalList li:hover {
+    background-color: #d0d0d0;
+}
+
+.modal-content ul::-webkit-scrollbar {
+    width: 10px;
+}
+
+.modal-content ul::-webkit-scrollbar-track {
+    background: #c3cce0;
+    border-radius: 10px;
+}
+
+.modal-content ul::-webkit-scrollbar-thumb {
+    background-color: #5a75b1;
+    border-radius: 10px;
+    border: 2px solid #c3cce0;
+}
+
+.modal-content ul::-webkit-scrollbar-thumb:hover {
+    background-color: #3b4f7a;
+}
+
+
+#overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(3px);
+    z-index: 1;
+}
+
+#modalHorario {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    padding: 20px;
+    z-index: 2;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 950px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.3);
+}
+
+#closeModal {
+    font-size: 35px;
+    color: #333;
+    cursor: pointer;
+    float: right;
+    margin-bottom: 10px;
+}
+
+#modalHorario table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+#modalHorario th,
+#modalHorario td {
+    border: 1px solid #dcdcdc;
+    padding: 10px;
+    font-size: 14px;
+}
+
+#modalHorario th {
+    background-color: #f1f1f1;
+    font-weight: bold;
+}
+
+
+/* ====================== OVERLAY ====================== */
+
+.overlay-selecao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+    display: none;
+    z-index: 90;
+}
+
+/* ====================== MODAL ====================== */
+
+.modal-selecao {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 850px;
+    max-width: 95%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+    border-radius: 12px;
+    padding: 0;
+    display: none;
+    z-index: 100;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        scale: 0.95;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+
+/* ====================== HEADER ====================== */
+
+.modal-header-selecao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0d6efd;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header-selecao h2 {
+    margin: 0;
+}
+
+.close-selecao {
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+.close-selecao:hover {
+    opacity: 0.7;
+}
+
+/* ====================== BODY ====================== */
+
+.modal-body-selecao {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+.selecao-bloco {
+    flex: 1;
+    border-right: 1px solid #ddd;
+    padding-right: 20px;
+}
+
+.selecao-bloco:last-child {
+    border-right: none;
+}
+
+/* Inputs de busca */
+.selecao-bloco input {
+    width: 100%;
+    padding: 8px 10px;
+    border-radius: 6px;
+    border: 1px solid #bbb;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.selecao-bloco input:disabled {
+    background: #eee;
+    cursor: not-allowed;
+}
+
+/* Listas */
+.lista-selecao {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.lista-selecao li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+.lista-selecao li:hover {
+    background: #f2f6ff;
+}
+
+.lista-selecao li:last-child {
+    border-bottom: none;
+}
+
+/* ====================== FOOTER ====================== */
+
+.modal-footer-selecao {
+    padding: 15px 20px;
+    background: #f8f8f8;
+    border-radius: 0 0 12px 12px;
+    text-align: right;
+}
+
+.btn-adicionar-horario {
+    background: #198754;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn-adicionar-horario:hover {
+    background: #157347;
+}
+
+.campo-vazio {
+  color: #888;
+  font-style: italic;
+  cursor: pointer;
+  text-align: center;
+}
+
+.campo-vazio:hover {
+  color: #000;
+}
+
+.texto-periodo {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.cell-content {
+    padding: 0px;
+    margin: 0px;
+    font-size: 13px; /* Reduz o tamanho da fonte */
+    line-height: 1.2; 
+}
+
+.cell-content strong {
+    margin-bottom: 2px; /* Reduz a margem após o nome da Disciplina */
+}
+
+
+
+
+/* ===================== RESPONSIVIDADE ===================== */
+
+@media (max-width: 1200px) {
+    .sidebar {
+        width: 25%;
+    }
+
+    main {
+        margin-left: 25%;
+        width: 75%;
+    }
+
+    .sidebar.active {
+        left: -25%;
+    }
+
+    .sidebar.active ~ main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .btn {
+        font-size: 30px;
+        padding: 40px 80px;
+    }
+
+    .form-box {
+        width: 90%;
+    }
+}
+
+@media (max-width: 992px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 250px;
+        left: -250px;
+        position: fixed;
+        z-index: 1000;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .menu-btn {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        font-size: 40px;
+        color: #2b2b2b;
+        z-index: 1100;
+        margin-left: 0;
+    }
+
+    main {
+        margin-left: 0;
+        width: 100%;
+        padding: 100px 20px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .btn {
+        width: 80%;
+        font-size: 26px;
+        padding: 40px 0;
+    }
+
+    .form-container {
+        width: 100%;
+    }
+
+    .form-box {
+        width: 100%;
+        height: auto;
+        padding: 25px;
+    }
+
+    .form-box input,
+    .form-box select {
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    .button-group {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .button-group button {
+        font-size: 16px;
+        padding: 10px 20px;
+    }
+
+    #btnHorario {
+        width: 60%;
+        margin-top: 80px;
+    }
+
+    .modalContent {
+        width: 80%;
+        max-width: 350px;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+
+    #modalHorario {
+        max-width: 700px;
+        width: 95%;
+    }
+
+    #modalHorario th,
+    #modalHorario td {
+        font-size: 12px;
+        padding: 8px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 220px;
+        left: -220px;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    .menu-btn {
+        font-size: 35px;
+        color: #2b2b2b;
+    }
+
+    h1 {
+        font-size: 26px;
+        text-align: center;
+    }
+
+    p {
+        font-size: 18px;
+        text-align: center;
+    }
+
+    .buttons {
+        flex-direction: column;
+        gap: 30px;
+        align-items: center;
+    }
+
+    .btn {
+        width: 100%;
+        font-size: 24px;
+        padding: 30px 0;
+        box-shadow: none;
+    }
+
+    .form-container {
+        width: 100%;
+    }
+
+    .form-box {
+        width: 100%;
+        padding: 20px;
+        gap: 15px;
+        height: auto;
+    }
+
+    .form-box input,
+    .form-box select {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .button-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+
+    .button-group button {
+        width: 100%;
+        font-size: 16px;
+        padding: 12px;
+    }
+
+    #btnHorario {
+        width: 100%;
+        margin-top: 40px;
+    }
+
+    .modalContent {
+        width: 90%;
+        max-width: 300px;
+        padding: 15px;
+    }
+
+    .modal-content {
+        padding: 15px;
+    }
+
+    #modalHorario {
+        width: 95%;
+        max-width: 95%;
+        padding: 15px;
+    }
+
+    #modalHorario table {
+        font-size: 12px;
+    }
+
+    #modalHorario th,
+    #modalHorario td {
+        padding: 6px;
+    }
+
+    #closeModal {
+        font-size: 28px;
+    }
+
+    .filter-tag {
+        font-size: 12px;
+        padding: 4px 8px;
+    }
+
+    .tags-container {
+        gap: 3px;
+    }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasec - Disciplina</title>
+    <link rel="stylesheet" href="/css/admin/disc.css">
+</head>
+
+<body>
+    <div class="sidebar" id="sidebar">
+        <img src="/images/fasec.jpeg" alt="Logo" class="logo">
+        <nav>
+            <a href="homeAdm.html">Início</a>
+            <a href="prof.html">Professores</a>
+            <a href="curso.html">Cursos</a>
+            <a href="disciplina.html">Disciplinas</a>
+            <a href="sala.html">Salas</a>
+            <a href="/index.html" class="sair">Sair</a>
+        </nav>
+    </div>
+
+    <header>
+        <button class="menu-btn" id="menu-btn">☰</button>
+    </header>
+
+    <div id="modal" class="modal">
+        <div class="modalContent">
+            <div class="modal-content">
+                <input type="text" id="modalSearch" placeholder="Pesquisar...">
+                <ul id="modalList">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmModal" class="modalRemove" role="dialog" aria-modal="true">
+        <div class="modalContentRemove">
+            <div class="modal-confirm-box">
+                <p id="confirmText"></p>
+                <div class="modal-buttons">
+                    <button id="confirmNo">Voltar</button>
+                    <button id="confirmYes">Excluir</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <main>
+        <div class="content">
+            <div class="disc-container">
+                <div class="search-bar">
+                    <button id="searchBtn">🔍</button>
+                    <input type="text" placeholder="Pesquisar disciplina..." id="searchInput">
+                </div>
+
+                <div class="filters">
+                    <button id="btnDisciplinas">Cursos</button>
+                    <button id="btnProfessores">Professores</button>
+                </div>
+                <div class="filtersActives">
+                    <div id="activeFilters" class="active-filters">
+                    </div>
+                </div>
+
+                <div class="discs-box">
+                    <div class="discs-header">
+                        <h3>Disciplinas</h3>
+                    </div>
+
+                    <ul class="disc-list" id="disc-list">
+                        <li data-professor="Pedro Henrique" data-cursos="Engenharia de Software, Ciência da Computação">
+                            <span class="course-name">Introdução à Programação</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                        <li data-professor="Giovanna Bonfim" data-cursos="Ciência da Computação, Medicina">
+                            <span class="course-name">Matemática Aplicada</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                        <li data-professor="Marcos" data-cursos="Biotecnologia">
+                            <span class="course-name">Física Geral</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                        <li data-professor="Ana Cecilia" data-cursos="Ciências Contábeis, Psicologia">
+                            <span class="course-name">Gestão de Pessoas</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                        <li data-professor="Fernando H." data-cursos="Design Gráfico">
+                            <span class="course-name">Design de Interação</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                        <li data-professor="Tiago G." data-cursos="Psicologia">
+                            <span class="course-name">Psicologia Cognitiva</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                        <li data-professor="Lorena M." data-cursos="Medicina">
+                            <span class="course-name">Anatomia Humana</span>
+                            <div class="actions"> <button class="edit-btn">✏️ Editar</button>
+                                <button class="delete-btn">🗑️ Excluir</button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="createDisc">
+                    <div class="text">
+                        <div class="title">Cadastre uma disciplina</div>
+                        <div class="subtitle">Inclua uma disciplina e configure suas atribuições na faculdade.</div>
+                    </div>
+                    <div class="button">
+                        <a href="/html/admin/createDisc.html">
+                            <button>Cadastre-aqui</button>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/admin/disc.js"></script>
+</body>
+
+</html>
